@@ -1,13 +1,13 @@
 {
   "ok": true,
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "collection_size": 76,
   "release": {
-    "title": "Eleanor Rigby / Yellow Submarine",
-    "artist": "The Beatles",
-    "year": 1966,
-    "image": "https://i.discogs.com/WfckKO7ZvzEnWmwvwWHi1PFkG-Do9n2eoCl_mP4w71U/rs:fit/g:sm/q:90/h:517/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1ODM3/OS0xNTYzMzA1Nzgy/LTkyMjMuanBlZw.jpeg",
-    "cover": "/api/discogs/cover?url=https%3A%2F%2Fi.discogs.com%2FWfckKO7ZvzEnWmwvwWHi1PFkG-Do9n2eoCl_mP4w71U%2Frs%3Afit%2Fg%3Asm%2Fq%3A90%2Fh%3A517%2Fw%3A600%2FczM6Ly9kaXNjb2dz%2FLWRhdGFiYXNlLWlt%2FYWdlcy9SLTM1ODM3%2FOS0xNTYzMzA1Nzgy%2FLTkyMjMuanBlZw.jpeg",
-    "url": "https://www.discogs.com/release/358379"
+    "title": "Falling Through",
+    "artist": "Sensitize (2)",
+    "year": 1992,
+    "image": "https://i.discogs.com/FVVL0bu6VcuMQ1WlTOkwPxqgFkhQP4UmMa1bJSQGOLg/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2OTQy/OS0xMTQ1NjMzMzAy/LmpwZWc.jpeg",
+    "cover": "/api/discogs/cover?url=https%3A%2F%2Fi.discogs.com%2FFVVL0bu6VcuMQ1WlTOkwPxqgFkhQP4UmMa1bJSQGOLg%2Frs%3Afit%2Fg%3Asm%2Fq%3A90%2Fh%3A600%2Fw%3A599%2FczM6Ly9kaXNjb2dz%2FLWRhdGFiYXNlLWlt%2FYWdlcy9SLTY2OTQy%2FOS0xMTQ1NjMzMzAy%2FLmpwZWc.jpeg",
+    "url": "https://www.discogs.com/release/669429"
   }
 }
