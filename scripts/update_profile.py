@@ -3,15 +3,20 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import html
 import json
+import os
 from pathlib import Path
 import re
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from daily_release import daily_release
 
 ROOT = Path(__file__).resolve().parents[1]
 def fetch_json(url):
-    request = Request(url, headers={"User-Agent": "mariam-profile/1.0 (+https://mariam.sh)"})
+    headers = {"User-Agent": "mariam-profile/1.0 (+https://mariam.sh)"}
+    token = os.environ.get("DISCOGS_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Discogs token={token}"
+    request = Request(url, headers=headers)
     with urlopen(request, timeout=20) as response:
         return json.load(response)
 
@@ -52,6 +57,7 @@ def main():
     text = readme.read_text(encoding="utf-8")
     snapshot = ROOT / "daily-release.json"
     payload = None
+    failed = False
     try:
         previous = json.loads(snapshot.read_text(encoding="utf-8")) if snapshot.exists() else None
         today = datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
@@ -60,13 +66,18 @@ def main():
         serialized = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
         if not snapshot.exists() or snapshot.read_text(encoding="utf-8") != serialized:
             snapshot.write_text(serialized, encoding="utf-8")
-    except (URLError, TimeoutError, ValueError, KeyError, TypeError, IndexError):
-        print("Music unavailable; keeping the previous daily pick.")
+    except (URLError, TimeoutError, ValueError, KeyError, TypeError, IndexError) as error:
+        failed = True
+        reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+        print(f"::error::Daily record refresh failed ({reason}); keeping the previous daily pick.")
+        if isinstance(error, HTTPError) and error.code in (401, 403):
+            print("::error::Check the repository DISCOGS_TOKEN secret and its access to the collection.")
         payload = None
     updated = update_readme(text, payload, (ROOT / "github-metrics.svg").is_file())
     if updated != text:
         readme.write_text(updated, encoding="utf-8")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

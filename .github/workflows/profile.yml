@@ -54,8 +54,12 @@ jobs:
           sudo cp /metrics_renders/github-metrics.svg "$RUNNER_TEMP/github-metrics.svg"
           python3 scripts/update_metrics.py "$RUNNER_TEMP/github-metrics.svg" github-metrics.svg
       - name: Refresh the daily record
+        id: record
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: python3 scripts/update_profile.py
       - name: Commit generated changes
+        if: ${{ !cancelled() && steps.record.outcome != 'skipped' }}
         run: |
           git add README.md
           if [ -f daily-release.json ]; then git add daily-release.json; fi
