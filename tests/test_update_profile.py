@@ -7,7 +7,7 @@ import unittest
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from unittest.mock import patch
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 
 spec = importlib.util.spec_from_file_location("profile", Path(__file__).resolve().parents[1] / "scripts/update_profile.py")
 profile = importlib.util.module_from_spec(spec)
@@ -29,6 +29,28 @@ class ProfileTests(unittest.TestCase):
         self.assertTrue(updated.endswith("Footer"))
         self.assertIn("Artist &amp; friends — &lt;Record&gt;", updated)
         self.assertIn("2026-11-02", updated)
+
+    def test_discogs_token_is_sent_in_header(self):
+        with patch.dict(profile.os.environ, {"DISCOGS_TOKEN": "test-token"}):
+            with patch.object(profile, "urlopen", return_value=io.BytesIO(b'{}')) as fetch:
+                profile.fetch_json("https://api.discogs.com/users/mmmariam/collection/folders/0/releases")
+        self.assertEqual(fetch.call_args.args[0].get_header("Authorization"), "Discogs token=test-token")
+
+    def test_auth_failure_preserves_snapshot_and_reports_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(self.text)
+            snapshot = root / "daily-release.json"
+            original = json.dumps(self.payload)
+            snapshot.write_text(original)
+            error = HTTPError("https://api.discogs.com", 401, "Unauthorized", {}, None)
+            output = io.StringIO()
+            with patch.object(profile, "ROOT", root), patch.object(profile, "daily_release", side_effect=error), patch("sys.stdout", output):
+                self.assertEqual(1, profile.main())
+            self.assertEqual(original, snapshot.read_text())
+            self.assertEqual(self.text, (root / "README.md").read_text())
+            self.assertIn("HTTP 401", output.getvalue())
+            self.assertIn("DISCOGS_TOKEN", output.getvalue())
 
     def test_unavailable_services_preserve_previous_content(self):
         self.assertEqual(self.text, profile.update_readme(self.text))
@@ -53,11 +75,11 @@ class ProfileTests(unittest.TestCase):
             readme.write_text(self.text)
             with patch.object(profile, "ROOT", root):
                 with patch.object(profile, "urlopen", side_effect=URLError("offline")):
-                    profile.main()
+                    self.assertEqual(1, profile.main())
                 self.assertEqual(self.text, readme.read_text())
                 response = io.BytesIO(json.dumps({"ok": False}).encode())
                 with patch.object(profile, "urlopen", return_value=response):
-                    profile.main()
+                    self.assertEqual(1, profile.main())
                 self.assertEqual(self.text, readme.read_text())
 
 
