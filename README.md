@@ -13,7 +13,7 @@ Software engineer in Santiago, Chile. Code, music, and video games.
 One daily pick from my record collection. Same pick all day, a fresh draw tomorrow.
 
 <!-- release:start -->
-<a href="https://www.discogs.com/release/358379">The Beatles — Eleanor Rigby / Yellow Submarine</a>
+<a href="https://www.discogs.com/release/9485758">Band-Maid — YOLO</a>
 
-<sub>Picked 2026-12-29 · America/Santiago</sub>
+<sub>Picked 2026-12-30 · America/Santiago</sub>
 <!-- release:end -->

@@ -1,13 +1,13 @@
 {
   "ok": true,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "collection_size": 76,
   "release": {
-    "title": "Eleanor Rigby / Yellow Submarine",
-    "artist": "The Beatles",
-    "year": 1966,
-    "image": "https://i.discogs.com/WfckKO7ZvzEnWmwvwWHi1PFkG-Do9n2eoCl_mP4w71U/rs:fit/g:sm/q:90/h:517/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1ODM3/OS0xNTYzMzA1Nzgy/LTkyMjMuanBlZw.jpeg",
-    "cover": "/api/discogs/cover?url=https%3A%2F%2Fi.discogs.com%2FWfckKO7ZvzEnWmwvwWHi1PFkG-Do9n2eoCl_mP4w71U%2Frs%3Afit%2Fg%3Asm%2Fq%3A90%2Fh%3A517%2Fw%3A600%2FczM6Ly9kaXNjb2dz%2FLWRhdGFiYXNlLWlt%2FYWdlcy9SLTM1ODM3%2FOS0xNTYzMzA1Nzgy%2FLTkyMjMuanBlZw.jpeg",
-    "url": "https://www.discogs.com/release/358379"
+    "title": "YOLO",
+    "artist": "Band-Maid",
+    "year": 2016,
+    "image": "https://i.discogs.com/8JOVGAg582iu4MheOXPcpALy4LTIa4WU0dZXwxaP3CA/rs:fit/g:sm/q:90/h:530/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0ODU3/NTgtMTQ4MTQwMDky/MC04MTg3LmpwZWc.jpeg",
+    "cover": "/api/discogs/cover?url=https%3A%2F%2Fi.discogs.com%2F8JOVGAg582iu4MheOXPcpALy4LTIa4WU0dZXwxaP3CA%2Frs%3Afit%2Fg%3Asm%2Fq%3A90%2Fh%3A530%2Fw%3A600%2FczM6Ly9kaXNjb2dz%2FLWRhdGFiYXNlLWlt%2FYWdlcy9SLTk0ODU3%2FNTgtMTQ4MTQwMDky%2FMC04MTg3LmpwZWc.jpeg",
+    "url": "https://www.discogs.com/release/9485758"
   }
 }
